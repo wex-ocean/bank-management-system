@@ -1,10 +1,21 @@
 package bank.management.system;
 
+import com.toedter.calendar.JDateChooser;
+
 import javax.swing.*;
 import java.awt.*;
 import java.util.*;
 
 public class SignupOne extends JFrame {
+
+    private JRadioButton createRadio(String text, int x, int y, int width, ButtonGroup group) {
+        JRadioButton radio = new JRadioButton(text);
+        radio.setBounds(x, y, width, 30);
+        radio.setBackground(Color.WHITE);
+        group.add(radio);
+        add(radio);
+        return radio;
+    }
 
     SignupOne(){
         setLayout(null);
@@ -46,11 +57,21 @@ public class SignupOne extends JFrame {
         dob.setFont(new Font("Raleway", Font.BOLD, 20));
         dob.setBounds(100, 240, 200, 30);
         add(dob);
+        // Date Chooser
+        JDateChooser dateChooser = new JDateChooser();
+        dateChooser.setBounds(300, 240, 400, 30);
+        add(dateChooser);
 
         JLabel gender = new JLabel("Gender:");
         gender.setFont(new Font("Raleway", Font.BOLD, 20));
         gender.setBounds(100, 290, 200, 30);
         add(gender);
+
+        //Gender Selection
+        ButtonGroup genderGroup = new ButtonGroup();
+        JRadioButton male = createRadio("Male", 300, 290, 100, genderGroup);
+        JRadioButton female = createRadio("Female", 450, 290, 100, genderGroup);
+        JRadioButton otherGender = createRadio("Other", 600, 290, 100, genderGroup);
 
         JLabel email = new JLabel("Email Address:");
         email.setFont(new Font("Raleway", Font.BOLD, 20));
@@ -67,6 +88,12 @@ public class SignupOne extends JFrame {
         marital.setFont(new Font("Raleway", Font.BOLD, 20));
         marital.setBounds(100, 390, 200, 30);
         add(marital);
+
+        //marital status selection
+        ButtonGroup maritalGroup = new ButtonGroup();
+        JRadioButton married = createRadio("Married", 300, 390, 100, maritalGroup);
+        JRadioButton unmarried = createRadio("Unmarried", 450, 390, 120, maritalGroup);
+        JRadioButton otherMarital = createRadio("Other", 600, 390, 100, maritalGroup);
 
         JLabel address = new JLabel("Address:");
         address.setFont(new Font("Raleway", Font.BOLD, 20));
