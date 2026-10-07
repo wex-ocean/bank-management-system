@@ -9,7 +9,7 @@ public final class Conn {
     private static final String URL = System.getenv().getOrDefault(
             "BMS_DB_URL", "jdbc:mysql://localhost:3306/bank_management_system");
     private static final String USER = System.getenv().getOrDefault("BMS_DB_USER", "root");
-    private static final String PASSWORD = System.getenv().getOrDefault("BMS_DB_PASSWORD", "#root");
+    private static final String PASSWORD = System.getenv().getOrDefault("BMS_DB_PASSWORD", "");
 
     private Conn() {
     }
