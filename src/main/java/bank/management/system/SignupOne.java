@@ -1,4 +1,12 @@
 package bank.management.system;
+//
+//import com.toedter.calendar.JDateChooser;
+//
+//import javax.swing.*;
+//import java.awt.*;
+//import java.awt.event.ActionListener;
+//import java.sql.SQLException;
+//import java.util.*;
 
 import com.toedter.calendar.JDateChooser;
 
@@ -12,7 +20,6 @@ import java.sql.SQLException;
 import java.util.Random;
 
 public class SignupOne extends JFrame implements ActionListener {
-
     long random;
     JTextField nameTextField, fnameTextField, emailTextField,
             addressTextField, cityTextField, stateTextField, pinTextField;
@@ -29,12 +36,15 @@ public class SignupOne extends JFrame implements ActionListener {
         return radio;
     }
 
-    SignupOne() {
+    SignupOne(){
         setLayout(null);
+//        Random ran = new Random();
+//        long random = Math.abs((ran.nextLong() % 9000L) + 1000L);
 
         random = 1000 + new Random().nextInt(9000);
 
         JLabel formno = new JLabel("APPLICATION FORM NO. " + random);
+//        JLabel formno = new JLabel("APPLICATION FORM NO. ");
         formno.setFont(new Font("Raleway", Font.BOLD, 38));
         formno.setBounds(140, 20, 600, 40);
         add(formno);
@@ -49,6 +59,7 @@ public class SignupOne extends JFrame implements ActionListener {
         name.setBounds(100, 140, 100, 30);
         add(name);
 
+        //text field
         nameTextField = new JTextField();
         nameTextField.setFont(new Font("Raleway", Font.BOLD, 14));
         nameTextField.setBounds(300, 140, 400, 30);
@@ -58,7 +69,7 @@ public class SignupOne extends JFrame implements ActionListener {
         fname.setFont(new Font("Raleway", Font.BOLD, 20));
         fname.setBounds(100, 190, 200, 30);
         add(fname);
-
+        //text field
         fnameTextField = new JTextField();
         fnameTextField.setFont(new Font("Raleway", Font.BOLD, 14));
         fnameTextField.setBounds(300, 190, 400, 30);
@@ -68,7 +79,7 @@ public class SignupOne extends JFrame implements ActionListener {
         dob.setFont(new Font("Raleway", Font.BOLD, 20));
         dob.setBounds(100, 240, 200, 30);
         add(dob);
-
+        // Date Chooser
         dateChooser = new JDateChooser();
         dateChooser.setBounds(300, 240, 400, 30);
         add(dateChooser);
@@ -78,6 +89,7 @@ public class SignupOne extends JFrame implements ActionListener {
         gender.setBounds(100, 290, 200, 30);
         add(gender);
 
+        //Gender Selection
         ButtonGroup genderGroup = new ButtonGroup();
         male = createRadio("Male", 300, 290, 100, genderGroup);
         female = createRadio("Female", 450, 290, 100, genderGroup);
@@ -88,6 +100,7 @@ public class SignupOne extends JFrame implements ActionListener {
         email.setBounds(100, 340, 200, 30);
         add(email);
 
+        //text field
         emailTextField = new JTextField();
         emailTextField.setFont(new Font("Raleway", Font.BOLD, 14));
         emailTextField.setBounds(300, 340, 400, 30);
@@ -98,6 +111,7 @@ public class SignupOne extends JFrame implements ActionListener {
         marital.setBounds(100, 390, 200, 30);
         add(marital);
 
+        //marital status selection
         ButtonGroup maritalGroup = new ButtonGroup();
         married = createRadio("Married", 300, 390, 100, maritalGroup);
         unmarried = createRadio("Unmarried", 450, 390, 120, maritalGroup);
@@ -108,6 +122,7 @@ public class SignupOne extends JFrame implements ActionListener {
         address.setBounds(100, 440, 200, 30);
         add(address);
 
+        //text field
         addressTextField = new JTextField();
         addressTextField.setFont(new Font("Raleway", Font.BOLD, 14));
         addressTextField.setBounds(300, 440, 400, 30);
@@ -118,6 +133,7 @@ public class SignupOne extends JFrame implements ActionListener {
         city.setBounds(100, 490, 200, 30);
         add(city);
 
+        //text field
         cityTextField = new JTextField();
         cityTextField.setFont(new Font("Raleway", Font.BOLD, 14));
         cityTextField.setBounds(300, 490, 400, 30);
@@ -128,6 +144,7 @@ public class SignupOne extends JFrame implements ActionListener {
         state.setBounds(100, 540, 200, 30);
         add(state);
 
+        //text field
         stateTextField = new JTextField();
         stateTextField.setFont(new Font("Raleway", Font.BOLD, 14));
         stateTextField.setBounds(300, 540, 400, 30);
@@ -138,6 +155,7 @@ public class SignupOne extends JFrame implements ActionListener {
         pincode.setBounds(100, 590, 200, 30);
         add(pincode);
 
+        //text field
         pinTextField = new JTextField();
         pinTextField.setFont(new Font("Raleway", Font.BOLD, 14));
         pinTextField.setBounds(300, 590, 400, 30);
@@ -156,7 +174,6 @@ public class SignupOne extends JFrame implements ActionListener {
         setLocation(350, 10);
         setVisible(true);
     }
-
     @Override
     public void actionPerformed(ActionEvent ae) {
         String name = nameTextField.getText().trim();
@@ -194,8 +211,9 @@ public class SignupOne extends JFrame implements ActionListener {
             ps.setString(11, stateTextField.getText().trim());
             ps.executeUpdate();
 
-            next.setEnabled(false); // temporary, until SignupTwo opens
-            // TODO: dispose(); new SignupTwo(random);
+            JOptionPane.showMessageDialog(this, "Personal details saved. Please complete the final step.");
+            dispose();
+            new SignupTwo(random);
         } catch (SQLException e) {
             e.printStackTrace();
             JOptionPane.showMessageDialog(this, "Could not save the form. Try again.");

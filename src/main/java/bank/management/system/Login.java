@@ -96,7 +96,8 @@ public class Login extends JFrame implements ActionListener {
         } else if (source == loginButton) {
             handleLogin();
         } else if (source == signupButton) {
-            // TODO: open Signup frame
+            dispose();
+            new SignupOne();
         }
     }
 
