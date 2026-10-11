@@ -125,6 +125,7 @@ public class Login extends JFrame implements ActionListener {
             }
 
             String pinValue = new String(pin);
+            long formNo;
             String sql = "SELECT form_no FROM login WHERE card_number = ? AND pin = ?";
             try (Connection con = Conn.getConnection();
                  PreparedStatement ps = con.prepareStatement(sql)) {
@@ -136,11 +137,12 @@ public class Login extends JFrame implements ActionListener {
                         showError("Invalid card number or PIN.");
                         return;
                     }
+                    formNo = rs.getLong("form_no");
                 }
             }
 
             dispose();
-            new Transactions(pinValue);
+            new Transactions(formNo);
         } catch (SQLException e) {
             e.printStackTrace();
             JOptionPane.showMessageDialog(this,

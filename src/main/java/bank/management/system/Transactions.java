@@ -9,6 +9,7 @@ import java.net.URL;
 
 public class Transactions extends JFrame implements ActionListener {
 
+    private final long formNo;
     private final JButton depositButton;
     private final JButton withdrawalButton;
     private final JButton fastCashButton;
@@ -17,7 +18,8 @@ public class Transactions extends JFrame implements ActionListener {
     private final JButton balanceEnquiryButton;
     private final JButton exitButton;
 
-    public Transactions(String pinNumber) {
+    public Transactions(long formNo) {
+        this.formNo = formNo;
         setLayout(null);
 
         JLabel screen = createAtmScreen();
@@ -86,11 +88,14 @@ public class Transactions extends JFrame implements ActionListener {
             dispose();
             return;
         }
+        if (source == depositButton) {
+            dispose();
+            new Deposit(formNo);
+            return;
+        }
 
         String feature = null;
-        if (source == depositButton) {
-            feature = "Deposit";
-        } else if (source == withdrawalButton) {
+        if (source == withdrawalButton) {
             feature = "Cash Withdrawal";
         } else if (source == fastCashButton) {
             feature = "Fast Cash";
@@ -110,6 +115,6 @@ public class Transactions extends JFrame implements ActionListener {
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new Transactions(""));
+        SwingUtilities.invokeLater(() -> new Transactions(1001L));
     }
 }
