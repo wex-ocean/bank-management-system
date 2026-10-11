@@ -199,8 +199,9 @@ public class SignupTwo extends JFrame implements ActionListener {
                 return;
             }
 
-            JOptionPane.showMessageDialog(this, "Account application completed successfully.");
+            JOptionPane.showMessageDialog(this, "Additional details saved. Continue to account details.");
             dispose();
+            new SignupThree(formNo);
         } catch (SQLException e) {
             e.printStackTrace();
             JOptionPane.showMessageDialog(this, "Could not save the details. Try again.");
