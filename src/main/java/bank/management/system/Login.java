@@ -5,6 +5,10 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.net.URL;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.Arrays;
 
 public class Login extends JFrame implements ActionListener {
@@ -120,8 +124,28 @@ public class Login extends JFrame implements ActionListener {
                 return;
             }
 
-            // TODO: verify against DB using PreparedStatement
-            // (compare hashed PIN, never store/compare plain text)
+            String pinValue = new String(pin);
+            String sql = "SELECT form_no FROM login WHERE card_number = ? AND pin = ?";
+            try (Connection con = Conn.getConnection();
+                 PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setString(1, cardNumber);
+                ps.setString(2, pinValue);
+
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (!rs.next()) {
+                        showError("Invalid card number or PIN.");
+                        return;
+                    }
+                }
+            }
+
+            dispose();
+            new Transactions(pinValue);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this,
+                    "Could not verify your login. Check the database connection and try again.",
+                    "Database Error", JOptionPane.ERROR_MESSAGE);
         } finally {
             Arrays.fill(pin, '0'); // wipe PIN from memory
         }
