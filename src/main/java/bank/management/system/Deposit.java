@@ -10,6 +10,7 @@ import java.math.RoundingMode;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class Deposit extends JFrame implements ActionListener {
@@ -109,15 +110,36 @@ public class Deposit extends JFrame implements ActionListener {
             return;
         }
 
-        String sql = "INSERT INTO bank (form_no, transaction_type, amount) VALUES (?, ?, ?)";
-        try (Connection con = Conn.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setLong(1, formNo);
-            ps.setString(2, "DEPOSIT");
-            ps.setBigDecimal(3, amount);
+        try (Connection con = Conn.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                String lockSql = "SELECT form_no FROM signupthree WHERE form_no = ? FOR UPDATE";
+                try (PreparedStatement lockStatement = con.prepareStatement(lockSql)) {
+                    lockStatement.setLong(1, formNo);
+                    try (ResultSet rs = lockStatement.executeQuery()) {
+                        if (!rs.next()) {
+                            throw new SQLException("No account found for form number " + formNo);
+                        }
+                    }
+                }
 
-            if (ps.executeUpdate() != 1) {
-                throw new SQLException("The deposit transaction was not inserted.");
+                String insertSql = "INSERT INTO bank (form_no, transaction_type, amount) VALUES (?, ?, ?)";
+                try (PreparedStatement insertStatement = con.prepareStatement(insertSql)) {
+                    insertStatement.setLong(1, formNo);
+                    insertStatement.setString(2, "DEPOSIT");
+                    insertStatement.setBigDecimal(3, amount);
+                    if (insertStatement.executeUpdate() != 1) {
+                        throw new SQLException("The deposit transaction was not inserted.");
+                    }
+                }
+                con.commit();
+            } catch (SQLException e) {
+                try {
+                    con.rollback();
+                } catch (SQLException rollbackError) {
+                    e.addSuppressed(rollbackError);
+                }
+                throw e;
             }
 
             JOptionPane.showMessageDialog(this,
