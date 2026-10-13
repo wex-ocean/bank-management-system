@@ -113,17 +113,12 @@ public class Transactions extends JFrame implements ActionListener {
             new BalanceEnquiry(formNo);
             return;
         }
-
-        String feature = null;
         if (source == miniStatementButton) {
-            feature = "Mini Statement";
+            dispose();
+            new MiniStatement(formNo);
+            return;
         }
 
-        if (feature != null) {
-            JOptionPane.showMessageDialog(this,
-                    feature + " is not available yet.",
-                    "Not Implemented", JOptionPane.INFORMATION_MESSAGE);
-        }
     }
 
     public static void main(String[] args) {
