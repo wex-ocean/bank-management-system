@@ -108,12 +108,15 @@ public class Transactions extends JFrame implements ActionListener {
             new PinChange(formNo);
             return;
         }
+        if (source == balanceEnquiryButton) {
+            dispose();
+            new BalanceEnquiry(formNo);
+            return;
+        }
 
         String feature = null;
         if (source == miniStatementButton) {
             feature = "Mini Statement";
-        } else if (source == balanceEnquiryButton) {
-            feature = "Balance Enquiry";
         }
 
         if (feature != null) {
