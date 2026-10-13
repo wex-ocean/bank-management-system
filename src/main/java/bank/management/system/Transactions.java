@@ -103,12 +103,15 @@ public class Transactions extends JFrame implements ActionListener {
             new FastCash(formNo);
             return;
         }
+        if (source == pinChangeButton) {
+            dispose();
+            new PinChange(formNo);
+            return;
+        }
 
         String feature = null;
         if (source == miniStatementButton) {
             feature = "Mini Statement";
-        } else if (source == pinChangeButton) {
-            feature = "PIN Change";
         } else if (source == balanceEnquiryButton) {
             feature = "Balance Enquiry";
         }
