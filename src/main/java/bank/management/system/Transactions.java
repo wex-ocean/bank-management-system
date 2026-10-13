@@ -98,11 +98,14 @@ public class Transactions extends JFrame implements ActionListener {
             new Withdrawl(formNo);
             return;
         }
+        if (source == fastCashButton) {
+            dispose();
+            new FastCash(formNo);
+            return;
+        }
 
         String feature = null;
-        if (source == fastCashButton) {
-            feature = "Fast Cash";
-        } else if (source == miniStatementButton) {
+        if (source == miniStatementButton) {
             feature = "Mini Statement";
         } else if (source == pinChangeButton) {
             feature = "PIN Change";
